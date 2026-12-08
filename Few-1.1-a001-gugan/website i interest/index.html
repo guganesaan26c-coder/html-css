@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Explore Dream Destination</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== TOP MENU (stays on every page) ===== -->
+  <!-- Each href must match the id of a page below -->
+  <header class="topbar">
+    <nav class="nav">
+      <a class="logo" href="#home">Wanderly</a>
+      <ul class="menu">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#destination">Destination</a></li>
+        <li><a href="#post">Post</a></li>
+        <li><a href="#tips">Tips</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <input class="search" type="search" placeholder="Search...">
+      <a class="login" href="#">Log in</a>
+    </nav>
+  </header>
+
+  <!-- ===== PAGE 1: HOME (id="home") ===== -->
+  <section class="page" id="home">
+    <div class="hero">
+      <div class="hero-text">
+        <h1>Explore<br>Dream<br><span>Destination</span></h1>
+        <p>Find beaches, forests and hidden islands. Plan your next trip with guides written by people who have been there.</p>
+        <a class="btn" href="#contact">Book now</a>
+      </div>
+
+      <!-- SMALL SLIDER (photos change by themselves) -->
+      <div class="slider" aria-label="Photo slider">
+        <img class="slide on" src="images/images%20(4).jpg" alt="Sailboats in a blue bay">
+        <img class="slide" src="images/images.jpg" alt="Green lagoon between rocky hills">
+        <img class="slide" src="images/download.jpg" alt="Wooden boardwalk through a mossy rainforest">
+        <img class="slide" src="images/download%20(2).jpg" alt="Green forested hills in Malawi">
+        <img class="slide" src="images/download%20(1).jpg" alt="Fairy tale castle at Disneyland">
+        <button class="prev" aria-label="Previous photo">&#10094;</button>
+        <button class="next" aria-label="Next photo">&#10095;</button>
+      </div>
+    </div>
+
+    <div class="cards">
+      <article class="card">
+        <div class="photo sea"></div>
+        <h3>Coastal Bay</h3>
+        <p>Calm water, white sand and sunset walks along the shore.</p>
+        <a class="btn small" href="#destination">Read more</a>
+      </article>
+      <article class="card">
+        <div class="photo lake"></div>
+        <h3>Hidden Lagoon</h3>
+        <p>A quiet lagoon surrounded by hills. Best visited early morning.</p>
+        <a class="btn small" href="#destination">Read more</a>
+      </article>
+      <article class="card">
+        <div class="photo forest"></div>
+        <h3>Rainforest Trail</h3>
+        <p>Shaded paths, waterfalls and wildlife for easy day hikes.</p>
+        <a class="btn small" href="#destination">Read more</a>
+      </article>
+      <article class="card">
+        <div class="photo forest"></div>
+        <h3>Malawi</h3>
+        <p>Malawi is a landlocked country in southeastern Africa known as the "Warm Heart of Africa," celebrated for its friendly people, diverse landscapes, and the massive Lake Malawi..</p>
+        <a class="btn small" href="#destination">Read more</a>
+      </article>
+      <article class="card">
+        <div class="photo forest"></div>
+        <h3>Disneyland</h3>
+        <p>The simple official title is Disneyland Resort (commonly called Disneyland), and its famous tagline is "The Happiest Place on Earth"..</p>
+        <a class="btn small" href="#destination">Read more</a>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===== PAGE 2: DESTINATION (id="destination") ===== -->
+  <section class="page" id="destination" hidden>
+    <div class="panel">
+      <h2>Destinations</h2>
+      <div class="cols">
+        <article>
+          <img src="images/download%20(2).jpg" alt="Green forested hills in Malawi">
+          <h3>Malawi</h3>
+          <p>Malawi is a landlocked country in southeastern Africa known as the "Warm Heart of Africa," celebrated for its friendly people, diverse landscapes, and the massive Lake Malawi..</p>
+        </article>
+        <article>
+          <img src="images/download.jpg" alt="Wooden boardwalk through a mossy rainforest">
+          <h3>Rainforest Trail</h3>
+          <p>Easy day hikes with waterfalls and wildlife.</p>
+        </article>
+        <article>
+          <img src="images/images.jpg" alt="Green lagoon between rocky hills">
+          <h3>Rainforest Valley</h3>
+          <p>Quiet trails and misty hills with wide views.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PAGE 3: POST (id="post") ===== -->
+  <section class="page" id="post" hidden>
+    <div class="panel">
+      <h2>Latest posts</h2>
+      <div class="fact"><strong>5 Dec 2026 · A weekend at Coastal Bay</strong><br>Where to stay, what to eat and the best time for the sunset.</div>
+      <div class="fact"><strong>20 Nov 2026 · Walking the Rainforest Trail</strong><br>What to pack and how long each trail takes.</div>
+      <div class="fact"><strong>2 Nov 2026 · Finding the Jungle Waterfall</strong><br>A short trek, and how to get there without a guide.</div>
+    </div>
+  </section>
+
+  <!-- ===== PAGE 4: TIPS (id="tips") ===== -->
+  <section class="page" id="tips" hidden>
+    <div class="panel">
+      <h2>Travel tips</h2>
+      <div class="cols">
+        <div>
+          <h3>Planning</h3>
+          <ul class="list"><li>Trip routes</li><li>Budget tips</li><li>Best time to visit</li></ul>
+        </div>
+        <div>
+          <h3>Packing</h3>
+          <ul class="list"><li>Light rain jacket</li><li>Good walking shoes</li><li>Power bank</li></ul>
+        </div>
+        <div>
+          <h3>Safety</h3>
+          <ul class="list"><li>Tell someone your route</li><li>Carry water</li><li>Check the weather</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PAGE 5: CONTACT (id="contact") ===== -->
+  <section class="page" id="contact" hidden>
+    <div class="talk">
+      <h2>Let's talk</h2>
+      <hr>
+      <a class="big" href="https://gugannesaan.com">gugannesaan.com</a>
+      <a class="big" href="tel:+60123456789">+60 12-345 6789</a>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 Wanderly. All rights reserved.</p>
+  </footer>
+
+  <script>
+    /* Shows only the page in the address (#destination, #post ...) and highlights its menu link */
+    const pages = document.querySelectorAll(".page");
+    const links = document.querySelectorAll(".menu a");
+    function showPage() {
+      let id = location.hash.slice(1);
+      if (![...pages].some(p => p.id === id)) id = "home";
+      pages.forEach(p => p.hidden = p.id !== id);
+      links.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + id));
+      window.scrollTo(0, 0);
+    }
+    window.addEventListener("hashchange", showPage);
+    showPage();
+
+    /* Small slider: changes photo every 4 seconds, buttons change it by hand */
+    const slides = document.querySelectorAll(".slide");
+    let current = 0, timer;
+    function go(n) {
+      slides[current].classList.remove("on");
+      current = (n + slides.length) % slides.length;
+      slides[current].classList.add("on");
+    }
+    function auto() {
+      clearInterval(timer);
+      timer = setInterval(() => go(current + 1), 4000);
+    }
+    document.querySelector(".next").onclick = () => { go(current + 1); auto(); };
+    document.querySelector(".prev").onclick = () => { go(current - 1); auto(); };
+    auto();
+  </script>
+</body>
+</html>

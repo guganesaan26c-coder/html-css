@@ -1,0 +1,177 @@
+:root {
+  --cream: #f6f1e6;
+  --navy: #1e293b;
+  --gold: #f1b110;
+  --ink: #2b2a1f;
+  --blue: #051541;
+}
+
+* { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem; /* keeps section titles clear of the sticky nav */
+}
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: "Jost", system-ui, sans-serif;
+  font-weight: 300;
+  line-height: 1.7;
+}
+
+h1, h2 {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 500;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+p { margin: 0 0 1rem; }
+
+/* ---------- NAV (top right, dark blue buttons) ---------- */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: flex-end;   /* pushes links to the right */
+  flex-wrap: wrap;
+  gap: 0.5rem 0.75rem;
+  padding: 0.9rem 2rem;
+  background: var(--cream);
+  border-bottom: 1px solid var(--gold);
+}
+
+.nav a {
+  padding: 0.5rem 1.2rem;
+  background: var(--blue);
+  color: #fff;
+  border: 2px solid var(--blue);
+  border-radius: 999px;
+  text-decoration: none;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  transition: background 0.2s, color 0.2s, transform 0.2s;
+}
+
+/* hover and tap: white button with blue text */
+.nav a:hover,
+.nav a:active,
+.nav a:focus-visible {
+  background: #fff;
+  color: var(--blue);
+  transform: translateY(-2px);
+}
+
+/* ---------- HERO (photo left, text right) ---------- */
+.hero {
+  padding: 4rem 1.5rem 5rem;
+}
+
+.hero-inner {
+  max-width: 62rem;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 3.5rem;
+  align-items: center;
+}
+
+.photo {
+  margin: 0;
+  position: relative;
+}
+
+/* gold offset frame behind the photo */
+.photo::before {
+  content: "";
+  position: absolute;
+  inset: 1rem -1rem -1rem 1rem;
+  border: 2px solid var(--gold);
+  border-radius: 6px;
+  z-index: 0;
+}
+
+.photo img {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 45% 50%;   /* keeps your face centred in the crop */
+  border-radius: 6px;
+  box-shadow: 0 18px 40px rgba(30, 41, 59, 0.25);
+}
+
+.hero-text { text-align: left; }
+
+h1 {
+  font-size: clamp(2.6rem, 8vw, 4.5rem);
+  letter-spacing: 0.1em;
+  line-height: 1.1;
+}
+
+.tagline {
+  margin-top: 0.75rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.intro {
+  max-width: 28rem;
+  margin: 1rem 0 0;
+  font-size: 0.95rem;
+}
+
+/* ---------- BANDS ---------- */
+.band { padding: 4.5rem 1.5rem; }
+.band.navy { background: var(--navy); color: var(--cream); }
+.band.cream { background: var(--cream); color: var(--ink); }
+
+.inner { max-width: 62rem; margin: 0 auto; }
+.center { text-align: center; }
+
+.band h2 {
+  text-align: center;
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
+  letter-spacing: 0.12em;
+  padding-bottom: 1.25rem;
+  margin-bottom: 2.5rem;
+  border-bottom: 1px solid var(--gold);
+}
+
+.cols {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2.5rem;
+}
+
+.cols h3 {
+  margin: 0 0 0.75rem;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.cols p { font-size: 0.92rem; }
+
+.mail {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(1.4rem, 5vw, 2.2rem);
+  color: var(--cream);
+  text-underline-offset: 6px;
+  text-decoration-color: var(--gold);
+  overflow-wrap: anywhere;
+}
+
+a:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+

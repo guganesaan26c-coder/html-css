@@ -1,0 +1,94 @@
+:root {
+  --teal: #00a3a3;
+  --teal-dark: #0a5c5c;
+  --deep: #063f45;
+  --white: #ffffff;
+  --text: #4b5a5c;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: "Montserrat", Arial, sans-serif; background: var(--teal); color: var(--text); }
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+
+/* ===== TOP MENU ===== */ create by ai
+.topbar { max-width: 1100px; margin: 24px auto 0; padding: 14px 48px; background: var(--deep); color: var(--white); border-radius: 8px; }
+.nav { display: flex; align-items: center; gap: 32px; font-size: 13px; }
+.logo { font-weight: 800; font-size: 20px; margin-right: auto; }
+.menu { display: flex; gap: 8px; }
+.menu a { display: block; padding: 7px 14px; border-radius: 6px; }
+.menu a:hover, .menu a:focus-visible { background: rgba(255,255,255,.18); }
+.menu a.on { background: var(--teal); font-weight: 700; }   /* the page you are on */
+.search { padding: 8px 16px; border: 0; border-radius: 20px; width: 200px; }
+.login { background: var(--teal-dark); padding: 8px 18px; border-radius: 20px; }
+
+/* ===== PAGES ===== */
+.page { min-height: 70vh; }
+.page[hidden] { display: none; }
+
+/* ===== PAGE 1: HOME (top part) ===== */
+.hero {
+  position: relative;
+  max-width: 1100px; margin: 12px auto 0; padding: 56px 48px 64px;
+  min-height: 520px; color: var(--white);
+  background: linear-gradient(120deg, rgba(6,63,69,.92) 35%, rgba(6,63,69,.35)),
+              linear-gradient(160deg, #1f8f7a, #0b4a55 60%, #d9c9a3);
+  border-radius: 8px;
+}
+.hero-text { max-width: 460px; border-left: 3px solid var(--white); padding-left: 24px; }
+h1 { font-size: clamp(2.2rem, 6vw, 3.6rem); font-weight: 800; line-height: 1.05; text-transform: uppercase; }
+h1 span { color: transparent; -webkit-text-stroke: 1px var(--white); }
+.hero-text p { margin: 20px 0 28px; font-size: 14px; line-height: 1.7; }
+
+/* ===== SMALL SLIDER (top right) ===== */
+.slider { position: absolute; right: 48px; top: 56px; width: 300px; height: 340px; border-radius: 10px; overflow: hidden; box-shadow: 0 12px 30px rgba(0,0,0,.35); }
+.slide { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .6s; }
+.slide.on { opacity: 1; }
+.slider button { position: absolute; top: 50%; transform: translateY(-50%); width: 34px; height: 34px; border: 0; border-radius: 50%; background: rgba(6,63,69,.7); color: #fff; font-size: 14px; cursor: pointer; }
+.slider button:hover, .slider button:focus-visible { background: var(--teal); }
+.slider .prev { left: 8px; }
+.slider .next { right: 8px; }
+
+/* ===== BUTTONS ===== */
+.btn { display: inline-block; background: var(--teal); color: var(--white); padding: 12px 28px; font-weight: 700; font-size: 13px; text-transform: uppercase; }
+.btn:hover, .btn:focus-visible { background: var(--teal-dark); }
+.btn.small { padding: 6px 14px; font-size: 10px; background: var(--deep); }
+
+/* ===== THE 5 CARDS ===== */
+.cards { max-width: 1100px; margin: 40px auto 40px; padding: 0 48px; display: flex; justify-content: flex-end; gap: 12px; flex-wrap: wrap; }
+.card { background: var(--white); width: 180px; padding-bottom: 16px; box-shadow: 0 8px 20px rgba(0,0,0,.2); }
+.photo { height: 120px; }
+.sea    { background: linear-gradient(#7fc4d6, #1d7f98); }
+.lake   { background: linear-gradient(#c9b79a, #5a8f8b); }
+.forest { background: linear-gradient(#4f8a5b, #1b4a2e); }
+
+/* PHOTOS in the cards. nth-child(1) = first card, (2) = second, and so on.
+   %20 means a space in the file name. To change a photo, change the name inside url("...") */
+.card:nth-child(1) .photo { background: url("images/images%20(4).jpg") center/cover, linear-gradient(#7fc4d6, #1d7f98); }
+.card:nth-child(2) .photo { background: url("images/images.jpg") center/cover, linear-gradient(#c9b79a, #5a8f8b); }
+.card:nth-child(3) .photo { background: url("images/download.jpg") center/cover, linear-gradient(#4f8a5b, #1b4a2e); }
+.card:nth-child(4) .photo { background: url("images/download%20(2).jpg") center/cover, linear-gradient(#4f8a5b, #1b4a2e); }
+.card:nth-child(5) .photo { background: url("images/download%20(1).jpg") center/cover, linear-gradient(#4f8a5b, #1b4a2e); }
+
+.card h3 { font-size: 13px; color: var(--deep); margin: 14px 14px 6px; }
+.card p { font-size: 11px; line-height: 1.6; margin: 0 14px 12px; }
+.card .btn { margin-left: 14px; }
+
+/* ===== PAGES 2-4: DESTINATION, POST, TIPS ===== */
+.panel { max-width: 1100px; margin: 12px auto 40px; padding: 48px; background: var(--deep); color: var(--white); border-radius: 8px; }
+.panel h2 { font-size: 2rem; font-weight: 700; margin-bottom: 20px; }
+.panel h3 { font-size: 15px; margin-bottom: 10px; }
+.panel p { font-size: 14px; line-height: 1.8; max-width: 640px; margin-bottom: 14px; color: rgba(255,255,255,.85); }
+.fact { max-width: 640px; margin-top: 18px; padding-left: 16px; border-left: 2px solid rgba(255,255,255,.4); font-size: 13px; line-height: 1.6; }
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 28px; }
+.list li { font-size: 13px; line-height: 2; list-style: disc inside; }
+.cols img { width: 100%; height: 140px; object-fit: cover; border-radius: 6px; margin-bottom: 12px; }
+.cols p { font-size: 12px; }
+
+/* ===== PAGE 5: CONTACT ===== */
+.talk { max-width: 1100px; margin: 12px auto 40px; padding: 60px 20px; text-align: center; background: var(--deep); color: #fff; border-radius: 8px; }
+.talk h2 { font-size: 2rem; font-weight: 500; letter-spacing: .18em; text-transform: uppercase; }
+.talk hr { border: 0; border-top: 1px solid rgba(255,255,255,.5); margin: 20px auto 32px; max-width: 900px; }
+.talk .big { display: table; margin: 0 auto 20px; font-size: clamp(1.3rem, 4vw, 2.2rem); color: #fff; border-bottom: 3px solid #e0a82e; padding-bottom: 4px; }
+.talk .big:hover { color: #e0a82e; }
+
+footer { text-align: center; padding: 24px; color: var(--white); font-size: 12px; }
