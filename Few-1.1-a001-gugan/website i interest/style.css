@@ -10,14 +10,14 @@ body { font-family: "Montserrat", Arial, sans-serif; background: var(--teal); co
 a { text-decoration: none; color: inherit; }
 ul { list-style: none; }
 
-/* ===== TOP MENU ===== */ create by ai
+/* ===== TOP MENU ===== */
 .topbar { max-width: 1100px; margin: 24px auto 0; padding: 14px 48px; background: var(--deep); color: var(--white); border-radius: 8px; }
 .nav { display: flex; align-items: center; gap: 32px; font-size: 13px; }
 .logo { font-weight: 800; font-size: 20px; margin-right: auto; }
 .menu { display: flex; gap: 8px; }
 .menu a { display: block; padding: 7px 14px; border-radius: 6px; }
 .menu a:hover, .menu a:focus-visible { background: rgba(255,255,255,.18); }
-.menu a.on { background: var(--teal); font-weight: 700; }   /* the page you are on */
+.menu a.on { background: var(--teal); font-weight: 700; }
 .search { padding: 8px 16px; border: 0; border-radius: 20px; width: 200px; }
 .login { background: var(--teal-dark); padding: 8px 18px; border-radius: 20px; }
 
@@ -61,8 +61,7 @@ h1 span { color: transparent; -webkit-text-stroke: 1px var(--white); }
 .lake   { background: linear-gradient(#c9b79a, #5a8f8b); }
 .forest { background: linear-gradient(#4f8a5b, #1b4a2e); }
 
-/* PHOTOS in the cards. nth-child(1) = first card, (2) = second, and so on.
-   %20 means a space in the file name. To change a photo, change the name inside url("...") */
+/* PHOTOS in the cards */
 .card:nth-child(1) .photo { background: url("images/images%20(4).jpg") center/cover, linear-gradient(#7fc4d6, #1d7f98); }
 .card:nth-child(2) .photo { background: url("images/images.jpg") center/cover, linear-gradient(#c9b79a, #5a8f8b); }
 .card:nth-child(3) .photo { background: url("images/download.jpg") center/cover, linear-gradient(#4f8a5b, #1b4a2e); }
@@ -84,6 +83,12 @@ h1 span { color: transparent; -webkit-text-stroke: 1px var(--white); }
 .cols img { width: 100%; height: 140px; object-fit: cover; border-radius: 6px; margin-bottom: 12px; }
 .cols p { font-size: 12px; }
 
+/* DESTINATION PAGE: 1 column, 3 rows (photo left, text right) */
+.cols.rows { grid-template-columns: 1fr; }
+.cols.rows article { display: flex; gap: 24px; align-items: center; }
+.cols.rows img { width: 260px; height: 160px; margin-bottom: 0; flex-shrink: 0; }
+.cols.rows p { max-width: none; }
+
 /* ===== PAGE 5: CONTACT ===== */
 .talk { max-width: 1100px; margin: 12px auto 40px; padding: 60px 20px; text-align: center; background: var(--deep); color: #fff; border-radius: 8px; }
 .talk h2 { font-size: 2rem; font-weight: 500; letter-spacing: .18em; text-transform: uppercase; }
@@ -92,3 +97,47 @@ h1 span { color: transparent; -webkit-text-stroke: 1px var(--white); }
 .talk .big:hover { color: #e0a82e; }
 
 footer { text-align: center; padding: 24px; color: var(--white); font-size: 12px; }
+
+/* =====================================================
+   TABLET / PHONE LAYOUT (screens 1376px wide or smaller)
+   Keep this at the very bottom.
+   ===================================================== */
+@media (max-width: 1376px) {
+
+  /* menu: logo + login on top, links scroll sideways, search full width */
+  .topbar { margin: 12px; padding: 12px 16px; }
+  .nav { flex-wrap: wrap; gap: 12px; }
+  .menu { order: 3; width: 100%; overflow-x: auto; }
+  .menu a { white-space: nowrap; }
+  .search { order: 4; width: 100%; }
+
+  /* hero: text first, slider below it */
+  .hero { margin: 12px; padding: 32px 20px; min-height: auto; }
+  .slider {
+    position: relative;
+    right: auto; top: auto;
+    width: 100%; height: 260px;
+    margin-top: 28px;
+  }
+
+  /* cards: 2 columns */
+  .cards {
+    padding: 0 12px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .card { width: 100%; }
+
+  /* other pages: smaller padding */
+  .panel { margin: 12px; padding: 32px 20px; }
+
+  /* tips page: 1 column */
+  .cols { grid-template-columns: 1fr; }
+}
+
+/* very small phones: cards in 1 column, destination photo on top of the text */
+@media (max-width: 600px) {
+  .cols.rows article { flex-direction: column; align-items: flex-start; }
+  .cols.rows img { width: 100%; height: 180px; margin-bottom: 12px; }
+}
