@@ -31,14 +31,14 @@ h1, h2 {
 
 p { margin: 0 0 1rem; }
 
-/* ---------- NAV (top right, dark blue buttons) ---------- */
+/* ---------- NAV (top right, dark blue buttons, always one line) ---------- */
 .nav {
   position: sticky;
   top: 0;
   z-index: 10;
   display: flex;
   justify-content: flex-end;   /* pushes links to the right */
-  flex-wrap: wrap;
+  flex-wrap: nowrap;           /* never drop to a second line */
   gap: 0.5rem 0.75rem;
   padding: 0.9rem 2rem;
   background: var(--cream);
@@ -46,6 +46,7 @@ p { margin: 0 0 1rem; }
 }
 
 .nav a {
+  white-space: nowrap;
   padding: 0.5rem 1.2rem;
   background: var(--blue);
   color: #fff;
@@ -174,3 +175,33 @@ h1 {
 }
 
 a:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+
+
+/* Phone and small tablet: smaller buttons, centred, still one line */
+@media (max-width: 700px) {
+  .nav {
+    justify-content: center;
+    gap: 0.3rem;
+    padding: 0.7rem 0.5rem;
+  }
+
+  .nav a {
+    padding: 0.45rem 0.65rem;
+    font-size: 0.62rem;
+    letter-spacing: 0.06em;
+  }
+}
+
+/* Very small phones (iPhone 16, etc.) */
+@media (max-width: 380px) {
+  .nav {
+    gap: 0.2rem;
+    padding: 0.6rem 0.3rem;
+  }
+
+  .nav a {
+    padding: 0.4rem 0.5rem;
+    font-size: 0.56rem;
+    letter-spacing: 0.03em;
+  }
+}

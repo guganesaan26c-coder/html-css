@@ -16,7 +16,7 @@
       <ul class="menu">
         <li><a href="#home">Home</a></li>
         <li><a href="#destination">Destination</a></li>
-        <li><a href="#post">Post</a></li>
+        <li><a href="#datetime">Date/Time</a></li>
         <li><a href="#tips">Tips</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
@@ -34,7 +34,7 @@
         <a class="btn" href="#contact">Book now</a>
       </div>
 
-      <!-- SMALL SLIDER (photos change by themselves) -->
+      <!-- SMALL SLIDER (photos change by themselves every 4 seconds) -->
       <div class="slider" aria-label="Photo slider">
         <img class="slide on" src="images/images%20(4).jpg" alt="Sailboats in a blue bay">
         <img class="slide" src="images/images.jpg" alt="Green lagoon between rocky hills">
@@ -68,13 +68,13 @@
       <article class="card">
         <div class="photo forest"></div>
         <h3>Malawi</h3>
-        <p>Malawi is a landlocked country in southeastern Africa known as the "Warm Heart of Africa," celebrated for its friendly people, diverse landscapes, and the massive Lake Malawi..</p>
+        <p>Malawi is a landlocked country in southeastern Africa known as the "Warm Heart of Africa," celebrated for its friendly people, diverse landscapes, and the massive Lake Malawi.</p>
         <a class="btn small" href="#destination">Read more</a>
       </article>
       <article class="card">
         <div class="photo forest"></div>
         <h3>Disneyland</h3>
-        <p>The simple official title is Disneyland Resort (commonly called Disneyland), and its famous tagline is "The Happiest Place on Earth"..</p>
+        <p>The simple official title is Disneyland Resort (commonly called Disneyland), and its famous tagline is "The Happiest Place on Earth".</p>
         <a class="btn small" href="#destination">Read more</a>
       </article>
     </div>
@@ -84,30 +84,38 @@
   <section class="page" id="destination" hidden>
     <div class="panel">
       <h2>Destinations</h2>
-      <div class="cols">
+      <!-- "cols rows" = photo on the left, text on the right -->
+      <div class="cols ">
         <article>
           <img src="images/download%20(2).jpg" alt="Green forested hills in Malawi">
-          <h3>Malawi</h3>
-          <p>Malawi is a landlocked country in southeastern Africa known as the "Warm Heart of Africa," celebrated for its friendly people, diverse landscapes, and the massive Lake Malawi..</p>
+          <div>
+            <h3>Malawi</h3>
+            <p>Malawi is a landlocked country in southeastern Africa known as the "Warm Heart of Africa," celebrated for its friendly people, diverse landscapes, and the massive Lake Malawi.</p>
+          </div>
         </article>
         <article>
           <img src="images/download.jpg" alt="Wooden boardwalk through a mossy rainforest">
-          <h3>Rainforest Trail</h3>
-          <p>Easy day hikes with waterfalls and wildlife.</p>
+          <div>
+            <h3>Rainforest Trail</h3>
+            <p>Easy day hikes with waterfalls and wildlife.</p>
+          </div>
         </article>
         <article>
           <img src="images/images.jpg" alt="Green lagoon between rocky hills">
-          <h3>Rainforest Valley</h3>
-          <p>Quiet trails and misty hills with wide views.</p>
+          <div>
+            <h3>Rainforest Valley</h3>
+            <p>Quiet trails and misty hills with wide views.</p>
+          </div>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- ===== PAGE 3: POST (id="post") ===== -->
-  <section class="page" id="post" hidden>
+  <!-- ===== PAGE 3: DATE/TIME (id="datetime") ===== -->
+  <section class="page" id="datetime" hidden>
     <div class="panel">
-      <h2>Latest posts</h2>
+      <h2>Date / Time</h2>
+      <h3>Latest posts</h3>
       <div class="fact"><strong>5 Dec 2026 · A weekend at Coastal Bay</strong><br>Where to stay, what to eat and the best time for the sunset.</div>
       <div class="fact"><strong>20 Nov 2026 · Walking the Rainforest Trail</strong><br>What to pack and how long each trail takes.</div>
       <div class="fact"><strong>2 Nov 2026 · Finding the Jungle Waterfall</strong><br>A short trek, and how to get there without a guide.</div>
@@ -150,7 +158,7 @@
   </footer>
 
   <script>
-    /* Shows only the page in the address (#destination, #post ...) and highlights its menu link */
+    /* Shows only the page in the address (#destination, #datetime ...) and highlights its menu link */
     const pages = document.querySelectorAll(".page");
     const links = document.querySelectorAll(".menu a");
     function showPage() {
